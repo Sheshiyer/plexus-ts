@@ -1,13 +1,25 @@
-# P4-verify-close — historical planning pointer
+# Phase P4 — Verify + Close
 
-Status: retained August planning; not the current execution queue.
+**Status**: complete
+**Combo**: te-validate
+**Parallelism**: T10 and T11 parallel
 
-Read the [original record](../archive/2026-08-22-gap-snapshot/phases/P4-verify-close.md).
-Current acceptance is [ISA](../../ISA.md), current position is
-[state](../STATE.md), and current migration work is [P6](P6-labs-migration-acceptance.md).
+## Goal
 
-The [September reconciliation](../../docs/evidence/2026-09-05-labs-migration-review.md)
-records historical closures and remaining dependencies. Old counts, retired
-routing aliases, database examples and publication targets are not active
-instructions. An unchecked historical item needs fresh evidence and admission
-before execution; it has not been silently completed or discarded.
+Verify the entire operational infrastructure is wired end-to-end.
+
+## Tasks
+
+- [x] T10: End-to-end verification (speculum + GSD + GH board consistency)
+- [x] T11: ORCHESTRATION.json refresh with fresh fingerprints
+
+## Acceptance Criteria
+
+- `temperance-next-wave --cwd .` dispatches correctly
+- speculum shows plexus-ts with correct state
+- GH project board has all items
+- ORCHESTRATION.json state is `ready` with valid fingerprints
+
+## Dependencies
+
+- All previous phases complete

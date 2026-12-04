@@ -1,17 +1,19 @@
 # Plexus project status
 
-Reviewed: 2026-09-05. This is a documentation orientation, not a generated inventory of the reader's checkout.
+Reviewed: 2026-12-04. This is a documentation orientation, not a generated inventory of the reader's checkout.
 
 | Concern | Current reference |
 |---|---|
-| Source baseline | v0.7.12 / merged `e8d3a74`; check Git before starting new work |
-| Planning and next steps | [`.planning/STATE.md`](.planning/STATE.md) |
-| Acceptance | [`ISA.md`](ISA.md) |
+| Public baseline (`main`) | `v0.7.13` / `3651c7c` (includes PR `#174` GitHub Actions retirement) |
+| Active candidate head | `v0.7.14` / `bd713f5` on `codex/plexus-phloem-calling-20261023` (Draft [PR #175](https://github.com/Sheshiyer/plexus-ts/pull/175)) |
+| Planning and next steps | [`.planning/STATE.md`](.planning/STATE.md) and [`.planning/NEXT-WAVE.json`](.planning/NEXT-WAVE.json) |
+| Acceptance | [`ISA.md`](ISA.md) (`465/544` complete; `79` open) |
+| Clio inference engine | Hosted **Phloem (OmniRoute)** on AWS `safvr` (`hermes-runner-01`) via `https://clio-relay.thoughtseed.space` → `https://omniroute.thoughtseed.space` ([P8 plan](.planning/phases/P8-governed-clio.md), [Phloem review](docs/PLEXUS_PHLOEM_CALLING_REVIEW.md)) |
 | Documentation ownership | [`docs/DOCUMENTATION_MAP.md`](docs/DOCUMENTATION_MAP.md) |
 | Labs migration receipts | [September 5 review](docs/evidence/2026-09-05-labs-migration-review.md) |
-| Release operations | [`docs/OTA_RELEASE.md`](docs/OTA_RELEASE.md) |
-| Repository and issues | [Plexus on GitHub](https://github.com/Sheshiyer/plexus-ts) |
+| Release operations | [`docs/OTA_RELEASE.md`](docs/OTA_RELEASE.md) and [`docs/RELEASE_0.7.14.md`](docs/RELEASE_0.7.14.md) |
+| Repository and issues | [Plexus on GitHub](https://github.com/Sheshiyer/plexus-ts) · [Project 17](https://github.com/users/Sheshiyer/projects/17) |
 
-The Workspace API is on Labs, but the feed pinned by v0.7.9–v0.7.12 is still on the personal Cloudflare account. The custom OTA hostname and a signed bridge release remain migration work. The review separates credentials, routing, object parity, and actual installed-client acceptance.
+The Workspace API and SFU media broker run on Labs, while the public OTA feed pinned by `v0.7.9–v0.7.14` (`pub-a25dc91980924ba09b031c07d6812e53.r2.dev/plexus`, serving `v0.7.13`) remains on the legacy R2 account. GitHub Actions CI/signing/OTA workflows are retired (`test/fixtures/retired-workflows/`); signing and publication use the reviewed local native Keychain procedure.
 
-Preserve existing dirty files, branches, worktrees, and stashes. The July 28 generated snapshot previously shown here described a historical detached checkout and 54 changed files; those counts were not instructions to commit or stash the current workspace. Read the actual checkout's `AGENTS.md`, Git status, and planning state before acting.
+All Clio inference routes through hosted Phloem (OmniRoute, hosted on EC2 `hermes-runner-01` under AWS CLI profile `safvr`) via the authenticated Clio relay; legacy direct provider keys are never selected in production. Remaining acceptance gates separate source/relay verification from live installed employee, teammate-device, and OTA upgrade receipts.

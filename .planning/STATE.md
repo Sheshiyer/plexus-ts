@@ -1,86 +1,35 @@
 # Project State
 
-## Local v0.7.13 release and OTA preflight — September 13
-
-The local-only `codex/plexus-v0.7.13-release-preflight-20260913` candidate combines the member-workspace implementation with the repository-hydration fix, then advances the package and lockfile to v0.7.13. Its complete non-publishing OTA preparation, including all test suites, zero-vulnerability audits, unsigned arm64 packaging, SQLite bootstrap, packaged main/renderer, and fuse checks, passes. The [preflight receipt](../docs/evidence/2026-09-13-v0.7.13-release-ota-preflight.md) records the source, local artifacts, and public-feed readback.
-
-The public updater still serves v0.7.12 from the pinned legacy R2 URL; no v0.7.13 tag, signing run, artifact upload, public manifest update, deployment, or installed upgrade occurred. The Cloudflare asset move has no effect on the candidate's embedded Electron `assets/` tree, but publication remains blocked until a reviewed main integration, protected workflow approval, and a proven alignment between the publisher's R2 destination and the feed installed clients read. Do not treat the local receipt as an OTA publication or a Labs migration completion.
-
-## Active experience design candidate — September 12
-
-Owner direction: **member workspace first, role-aware team tools**, compact Identity, complete removal of its 3D character, and a full Cambium-inspired macOS design pass.
-
-The isolated `codex/plexus-experience-design-20260912` worktree is based on `cf8b71c` (v0.7.12). Identity and the shared visual/navigation foundation are implemented locally. The [design contract](../DESIGN.md), [all-page audit and six-wave plan](../docs/design/2026-09-12-experience-audit.md), [18-skill capability matrix](../docs/design/2026-09-12-capability-matrix.md), and [verification receipt](../docs/evidence/2026-09-12-member-experience-design.md) describe the result.
-
-`npm run review:design` serves the development-only board on port 5188. Its ten proposed page studies use illustrative interactions. Continue production work through Waves 2–4, then the native/live and owner acceptance in Wave 5. ISC-329–332 remain open. The established P6/P7 authority, release and live-service gates below retain their meaning.
-
-The Luna-high [Cambium corpus deep pass](../docs/design/2026-09-12-cambium-corpus-deep-pass.md) verifies the 46-row library and 140-record export, records visual coverage and governance gaps, and maps every source into an explicit Plexus use or hold. The [source browser](http://127.0.0.1:5188/design-review.html?view=sources) serves original references only in the development review. The next production work is shared state/source-age primitives and the connected Today → Projects → Work records journey, with 320px normal inspectors. Upstream self-lineage, naming and count repairs remain a separate bounded packet in the audit.
-
 ## Current Position
 
-Phase: P7-connected-operations
-Status: In Progress — P7 source foundations; P6 live migration gates remain open
-Last reviewed: 2026-09-12
-Acceptance: [ISA.md](../ISA.md); its frontmatter is the current criterion count.
-Source: package.json and the source commit recorded in the migration receipt.
+Phase: P8-governed-clio
+Status: In Progress — hosted Phloem (OmniRoute) on AWS `safvr` for Clio (`P8`) active alongside `P6` signed v0.7.14 / Labs OTA cutover, `P7` identity/GitHub authority, and `P11` installed SFU acceptance
+Last reviewed: 2026-12-04
+Acceptance: [ISA.md](../ISA.md) (`465/544` complete; `79` criteria open — its frontmatter is the authoritative criterion count)
+Working head: `codex/plexus-phloem-calling-20261023` (`bd713f5`, v0.7.14 candidate, Draft [PR #175](https://github.com/Sheshiyer/plexus-ts/pull/175)); `main` synced to `origin/main` (`3651c7c`, v0.7.13 + PR `#174` GitHub Actions retirement)
 
-## Published roadmap
+## Active Priority — Hosted Phloem (OmniRoute) for All Clio Activities (P8)
 
-[Project 17 and owning issues](GITHUB_ROADMAP.md) now organize P6–P12.
-The 52 pending criteria have one primary issue owner each; existing Realtime
-and Hermes receipt issues are reused. Use Readiness and Delivery phase rather
-than old vault issue counts. Main integration and live operations remain separate.
+Hosted **Phloem (OmniRoute)** on EC2 `hermes-runner-01` (AWS account `992382756552`, operator CLI profile `safvr`) is the sole production inference engine for all Clio activities, accessed strictly through the authenticated Clio relay (`https://clio-relay.thoughtseed.space` → `https://omniroute.thoughtseed.space`).
 
-## Current work
+- **Verified in source (`bd713f5`):** `src/main/main.ts`, `src/main/assistant-models.ts`, and `src/main/assistant-omniroute.ts` enforce `omniroute` as the only production provider (no direct Google/NVIDIA/local fallback; no shared Phloem credentials on desktop). Relay source `09b3369` (Draft `Sheshiyer/hermes-aws-ts#165`) maps 15 `te-*` compatibility lanes → canonical `noesis-*` Phloem combos (`phloem-lanes.v1`) and passed authenticated catalog and substantive SSE probes. Confirmed employee growth handoff tools (`org.handoff`, `context.growth`, `context.orgWork`) are implemented and passed local integration and admin-self backend proof.
+- **Verified locally on clean head (`2026-12-04`):** `npm run verify:docs` (208 docs, ISA `465/544`, 0 errors), `npm run lint` (0 errors), `npm run typecheck` (0 errors), and `npm run test:all` (915/915 tests passing).
+- **Remaining P8 gates:**
+  1. Re-authenticate `aws login --profile safvr` (local session currently expired) and verify live `hermes-runner-01` revisions for `omniroute`, Clio relay (`:20130`), `cloudflared`, and `hermes-gateway`/`hermes-runner` (`ISC-271`, `ISC-442`).
+  2. Land paired Draft PRs `Sheshiyer/plexus-ts#175` and `Sheshiyer/hermes-aws-ts#165`.
+  3. Reconcile `daily.sendEvent` availability (`declared_only` vs implemented executor) in `src/main/assistant-runtime.ts` and complete bounded capability/audit verification (`#164`, `ISC-280`, `ISC-281`).
+  4. Enforce strict `phloem-lanes.v1` failure on unsupported/stale lanes (`ISC-278`) and surface independently supported resolved-provider attribution (such as `X-OmniRoute-Decision`) distinct from requested combo (`ISC-410`, `ISC-413`).
+  5. Complete installed ordinary-employee Access sign-in → Phloem catalog → substantive Clio stream → confirmed `org.handoff` → returned draft (`ISC-279`, `ISC-411`, `ISC-412`, `ISC-440`).
 
-Local v0.7.12 installation, Labs admin handoff, primary views and isolated session
-relaunch now pass. [The September 12 receipt](../docs/evidence/2026-09-12-local-installed-acceptance.md)
-records the exact artifact, recovery and remaining Clio/repository/runtime limits.
-The running validation profile uses a fresh work database. P6 signed OTA and
-P7 authorization acceptance remain open; no service was deployed.
+## Parallel Active Tracks (P6, P7, P11, P9–P12)
 
-P7 source candidates now implement Cambium’s committed-reference validator and
-Plexus client/workspace/provenance retention. See the [verified source receipt](../docs/evidence/2026-09-05-p7-source-foundations.md)
-and [next implementation packet](P7-identity-continuation.md). Current mapping
-authority, revocation and authenticated integration remain pending. Neither
-a graph reference nor retained fields grant execution. P6 stays open.
+- **P6 — Signed Release & Labs OTA Migration (`#148`, `#155`–`#159`):** Public OTA release is now **v0.7.13** on the pinned legacy R2 feed (`pub-a25dc91980924ba09b031c07d6812e53.r2.dev/plexus`). GitHub Actions CI/signing/OTA workflows were retired in PR `#174` (`3651c7c`, archived in `test/fixtures/retired-workflows/`), so signing and publication use the local native Keychain procedure ([OTA runbook](../docs/OTA_RELEASE.md), [0.7.14 notes](../docs/RELEASE_0.7.14.md)). Signed/notarized local v0.7.14 (`d920616` Access callback fix) is verified locally. Remaining: visible same-workspace reopen confirmation (`ISC-453`), isolated prior-version signed OTA upgrade (`ISC-454`), then Labs OTA hostname repair, full object digest parity, and dual-feed bridge (`ISC-41.1`, `70`, `162`, `255–262`, `375–378`, `449`, `452–454`).
+- **P7 — Identity, Canonical Projects & GitHub App (`#149`, `#160`–`#163`, `cambium#371`):** Repository-binding hydration (`cd5e38c`) shipped in v0.7.13; Access sibling-domain callback repair (`d920616`) and encrypted custody fixes are in v0.7.14 (`PR #175`). Remaining: pin exact deployed service revisions (`#160`), complete live account-switch/revocation/logout custody proofs (`#161`, `ISC-272–275`, `443–447`), least-privilege GitHub App permissions and live D1/installation-token probes (`#162`–`#163`, `ISC-163–175`), and Cambium WorkObject validation integration (`cambium#371`, `ISC-277`).
+- **P11 — Realtime SFU Calling & Privacy (`#153`, `#26`, `#23`):** Labs SFU media broker version `dd04f3dc` (`team-forge-ts#104`) is live at 100% and passed synthetic two-peer audio/video + reconciled teardown proof ([calling review](../docs/PLEXUS_PHLOEM_CALLING_REVIEW.md)). Remaining: merge `team-forge-ts#104`, run two distinct installed teammate physical-device call acceptance (`#26`, `ISC-294`, `406–409`), and complete privacy/consent/recording-withheld audit (`#23`, `ISC-295–296`).
+- **P9 — Evidence & Reporting Receipts (`#151`, `#165`–`#166`, `hermes#157`, `hermes#95`):** Complete >50-record daily totals + correlated Hermes/Telegram destination receipts, meeting closeout status separation, and scoped monthly review activation (`ISC-282–287`).
+- **P10 — Human Operations (`#152`, `#167`–`#169`):** Planned post-first-slice — assigned human task lifecycle + calendar capacity, leave ledger & holiday calendar, truthful team work signal (`ISC-288–293`).
+- **P12 — Installed Connected Journey & Experience Waves (`#154`, `#170`):** Experience Wave 1 shipped in v0.7.13; Waves 2–5 (`ISC-329–332`) and end-to-end signed member→Clio/Phloem→Hermes→founder receipt proof with privacy/admission anti-criteria (`ISC-297–300`) remain open.
 
+## Published Roadmap & Continuity
 
-P6 execution has begun. The [first execution receipt](../docs/evidence/2026-09-05-p6-first-execution.md)
-records 181/165 objects, 82 identical shared keys, 82 shared binaries still unverified,
-16 missing Labs artifacts, one manifest conflict and 164 metadata differences.
-The [route packet](P6-route-repair-packet.md) and [partial copy candidates](P6-copy-candidates.json)
-are reviewable; full binary digests and exact DNS ownership remain pending.
-
-
-The repository documentation deep pass is complete as local maintenance within
-the migration continuation. Read its [receipt](../docs/evidence/2026-09-05-documentation-deep-pass.md),
-[documentation map](../docs/DOCUMENTATION_MAP.md), and [source follow-ups](documentation-followups.md).
-
-The API uses Labs Access. The current app OTA feed still belongs to the legacy
-account; observed source/Labs manifest versions and route errors are dated in
-[the migration receipt](../docs/evidence/2026-09-05-labs-migration-review.md).
-Do not repeat them as fresh live observations without a new probe.
-
-Migration continuation: follow [P6](phases/P6-labs-migration-acceptance.md) and
-[NEXT-WAVE](NEXT-WAVE.json). Exact DNS read remains unavailable with the tested
-profile. Refresh object differences before preparing an allowlisted copy or
-bridge publication. Existing signing, secret custody, App authorization and
-installed acceptance remain their named operator gates.
-
-## Broader product continuation
-
-The [connected-operations plan](phases/P7-connected-operations.md) and
-[review receipt](../docs/evidence/2026-09-05-connected-operations-review.md)
-map the company growth/organ contract to remaining implementation and acceptance.
-New product criteria remain pending in ISA; they do not replace P6 or grant
-automatic execution. Identity/project boundaries and the daily work-to-founder
-receipt are the first slice; HR/planning and Realtime follow as bounded work.
-
-## Continuity and history
-
-Read [the roadmap](ROADMAP.md) for scope. The complete
-[August snapshot](archive/2026-08-22-gap-snapshot/STATE.md) is retained separately.
-Historical checkbox counts and old release targets are not current work orders.
-The root checkout's earlier WIP remains preserved; use this committed branch's
-ISA and planning instead of overwriting them from that older root snapshot.
+[Project 17 and owning issues](GITHUB_ROADMAP.md) organize P6–P12. Read [the roadmap](ROADMAP.md) and [NEXT-WAVE](NEXT-WAVE.json) for current wave dispatch. The complete [August 2026 snapshot](archive/2026-08-22-gap-snapshot/STATE.md) and earlier [September receipts](../docs/evidence/2026-09-05-labs-migration-review.md) remain preserved as dated provenance; historical checkbox counts and retired GitHub Actions workflow instructions are not current work orders.

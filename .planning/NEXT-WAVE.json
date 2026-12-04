@@ -1,121 +1,81 @@
 {
   "schema": "temperance.next-wave.v1",
-  "plan_id": "plexus_labs_migration_20260905",
-  "generated_at": "2026-09-12",
-  "state": "p7-source-foundations-live-acceptance-pending",
-  "current_phase": "P7",
-  "source_ref": "3fa055c59e6ca3a65d202821bbc59b9a4ab07831",
+  "plan_id": "plexus_phloem_clio_reconciliation_20261204",
+  "generated_at": "2026-12-04",
+  "state": "p8-hosted-phloem-clio-active-with-p6-p7-p11-gates",
+  "current_phase": "P8",
+  "source_ref": "bd713f5ca21358a7acd0211949081da8bfdff2c3",
   "acceptance": "ISA.md",
+  "inference_authority": {
+    "engine": "Hosted Phloem (OmniRoute)",
+    "aws_cli_profile": "safvr",
+    "ec2_host": "hermes-runner-01 (i-056c5f1d3a9f74190, us-east-1a, account 992382756552)",
+    "clio_relay_origin": "https://clio-relay.thoughtseed.space",
+    "upstream_phloem_origin": "https://omniroute.thoughtseed.space",
+    "lane_contract": "phloem-lanes.v1",
+    "desktop_policy": "omniroute only in production; mock for tests; no direct provider keys on desktop"
+  },
   "wave": {
-    "wave_id": "p7_current_authority_contract",
-    "phase": "P7",
-    "label": "Pin Worker provenance and specify current mapping and resource-grant authority",
-    "combo": "noesis-plan",
+    "wave_id": "p8_hosted_phloem_clio_closure",
+    "phase": "P8",
+    "label": "Verify hosted Phloem (OmniRoute) on AWS safvr for all Clio activities and close P8 catalog/attribution/installed gates",
+    "combo": "noesis-build",
     "tasks": [
       {
-        "id": "P7-MAPPING-CONTRACT",
-        "desc": "Read-only canonical Worker source/deployed revision inventory and actor/workspace-bound mapping freshness/revocation contract",
-        "status": "planned",
+        "id": "P8-PHLOEM-SAFVR",
+        "desc": "Re-authenticate AWS CLI safvr, verify live hermes-runner-01 Phloem/OmniRoute & Clio relay (:20130) revisions, merge hermes-aws-ts#165 and plexus-ts#175, surface resolved-provider attribution (X-OmniRoute-Decision), and complete installed ordinary-employee Clio stream + org.handoff acceptance",
+        "status": "in_progress",
         "writes": false,
-        "issue_url": "https://github.com/Sheshiyer/plexus-ts/issues/160",
-        "constraint": "No inferred deployment from differing local migration files; unavailable revision evidence stays explicit"
+        "issue_url": "https://github.com/Sheshiyer/hermes-aws-ts/issues/156",
+        "constraint": "AWS profile safvr is operator CLI only; no shared Phloem credentials on desktop; distinguish requested noesis-* combo from proved provider attribution"
       },
       {
-        "id": "P7-CAMBIUM-ADAPTER",
-        "desc": "Specify trusted authenticated resource-grant producer and adapter using reviewed graph-reference contract",
-        "status": "planned",
-        "writes": false,
-        "issue_url": "https://github.com/Sheshiyer/cambium/issues/371",
-        "constraint": "Do not deserialize principal/grant from request JSON or promote wildcard tenant from request data"
+        "id": "P8-TOOLS-CATALOG",
+        "desc": "Reconcile daily.sendEvent declared_only discrepancy in buildAssistantCapabilityCatalog() (src/main/assistant-runtime.ts) and complete bounded capability/audit verification across all Clio tools",
+        "status": "ready_local",
+        "writes": true,
+        "issue_url": "https://github.com/Sheshiyer/plexus-ts/issues/164",
+        "constraint": "Keep unavailable admin tools explicit; actor-attributed audit with secret redaction"
       }
     ],
     "concurrency": 2,
-    "worktree_required": true,
-    "continuation": ".planning/P7-identity-continuation.md"
+    "worktree_required": false,
+    "continuation": ".planning/phases/P8-governed-clio.md"
   },
-  "live_mutation_status": "pending reviewed cutover and dependencies",
+  "live_mutation_status": "pending aws login --profile safvr, PR merges (#175, hermes#165, team-forge#104), and operator-gated installed proofs",
   "operator_tasks": [
-    "OTA secret custody",
-    "signing and protected publication",
-    "GitHub App and authenticated D1/desktop acceptance"
+    "Re-authenticate AWS CLI profile safvr (aws login --profile safvr) for hermes-runner-01 readback",
+    "Visible same-workspace reopen confirmation on installed signed v0.7.14 (ISC-453) and isolated signed OTA upgrade (ISC-454)",
+    "Installed ordinary-employee Clio + Phloem stream + org.handoff acceptance (ISC-279, ISC-411..413, ISC-440)",
+    "Two distinct installed teammate physical-device SFU call acceptance (ISC-294, ISC-406..409)",
+    "GitHub App least-privilege reconciliation and live D1/desktop probes (ISC-163..175)",
+    "Labs OTA custom-domain transport repair and dual-feed migration bridge (ISC-255..262)"
   ],
   "preserved_prior_snapshot": ".planning/archive/2026-08-22-gap-snapshot",
   "github_roadmap": ".planning/github-roadmap.json",
   "project_url": "https://github.com/users/Sheshiyer/projects/17",
   "parallel_preparation": [
     {
-      "key": "P6-OBJECTS",
-      "issue_url": "https://github.com/Sheshiyer/plexus-ts/issues/157",
-      "scope": "source and synthetic fixtures only; no live mutation"
-    },
-    {
       "key": "P8-TOOLS",
       "issue_url": "https://github.com/Sheshiyer/plexus-ts/issues/164",
-      "scope": "source and synthetic fixtures only; no live mutation"
+      "scope": "Reconcile daily.sendEvent catalog status and complete capability/audit tests locally"
+    },
+    {
+      "key": "P6-OBJECTS",
+      "issue_url": "https://github.com/Sheshiyer/plexus-ts/issues/157",
+      "scope": "Finish OTA object digest parity and rollback verification without live mutation"
     },
     {
       "key": "P11-PRIVACY",
       "issue_url": "https://github.com/Sheshiyer/plexus-ts/issues/23",
-      "scope": "source and synthetic fixtures only; no live mutation"
+      "scope": "Complete Realtime consent/authorization audit suite and recording-withheld negative tests"
     }
   ],
-  "deferred_migration_wave": {
-    "wave_id": "p6_residual_inventory",
-    "phase": "P6",
-    "label": "Finish binary digests, metadata policy and exact DNS ownership",
-    "combo": "noesis-observe",
-    "tasks": [
-      {
-        "id": "P6-05",
-        "desc": "Read-only exact DNS/custom-domain ownership and proposed Error1000 repair",
-        "status": "blocked",
-        "writes": false,
-        "blocker": "Read-only Worker custom-domain list lacks upgrade host; exact zone DNS read is HTTP403 with current Labs profile.",
-        "issue_url": "https://github.com/Sheshiyer/plexus-ts/issues/156"
-      },
-      {
-        "id": "P6-06",
-        "desc": "Read-only source/target OTA object key size digest classification",
-        "status": "blocked",
-        "writes": false,
-        "issue_url": "https://github.com/Sheshiyer/plexus-ts/issues/157",
-        "blocker": "Eight missing archive digest reads timed out;82shared binaries remain unverified. Resume on adequate download path;164Labs cache metadata entries also require review.",
-        "receipt": "docs/evidence/2026-09-05-p6-first-execution.md"
-      }
-    ],
-    "concurrency": 2,
-    "worktree_required": true
-  },
-  "source_ref_role": "P7 foundation base; enclosing commit records current candidate",
-  "continuation": ".planning/P7-identity-continuation.md",
-  "verified_source_wave": {
-    "wave_id": "p7_identity_foundations",
-    "phase": "P7",
-    "label": "Review reference contract and preserve canonical project identity fields",
-    "combo": "noesis-build",
-    "tasks": [
-      {
-        "id": "P7-CAMBIUM",
-        "desc": "Read-only graph reference contract and negative fixtures",
-        "status": "source_candidate_verified",
-        "writes": true,
-        "issue_url": "https://github.com/Sheshiyer/cambium/issues/371",
-        "write_scope": "local source only",
-        "remaining": "See .planning/P7-identity-continuation.md; integrated acceptance pending"
-      },
-      {
-        "id": "P7-MAPPING",
-        "desc": "Client/workspace/provenance persistence foundation; authorization consumer work follows",
-        "status": "source_candidate_verified",
-        "writes": true,
-        "issue_url": "https://github.com/Sheshiyer/plexus-ts/issues/160",
-        "write_scope": "local source only",
-        "remaining": "See .planning/P7-identity-continuation.md; integrated acceptance pending"
-      }
-    ],
-    "concurrency": 2,
-    "worktree_required": true
-  },
-  "local_installed_receipt": "docs/evidence/2026-09-12-local-installed-acceptance.md",
-  "local_installed_status": "ad-hoc isolated login and relaunch verified; operational authority pending"
+  "paired_open_prs": [
+    "https://github.com/Sheshiyer/plexus-ts/pull/175",
+    "https://github.com/Sheshiyer/hermes-aws-ts/pull/165",
+    "https://github.com/Sheshiyer/team-forge-ts/pull/104"
+  ],
+  "local_installed_receipt": "docs/PLEXUS_PHLOEM_CALLING_REVIEW.md",
+  "local_installed_status": "v0.7.14 signed/notarized locally with Access callback repair d920616; visible reopen, ordinary-employee Clio, OTA upgrade, and 2-device call acceptance remain open"
 }

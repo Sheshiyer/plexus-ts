@@ -1,12 +1,12 @@
 {
   "schema": "plexus.github-roadmap.v1",
-  "reviewed": "2026-09-05",
+  "reviewed": "2026-12-04",
   "project": {
     "number": 17,
     "id": "PVT_kwHOAHQlT84BhJHF",
     "url": "https://github.com/users/Sheshiyer/projects/17"
   },
-  "active_phase": "P7",
+  "active_phase": "P8",
   "phases": {
     "P6": {
       "title": "Labs migration and release continuity",
@@ -38,7 +38,8 @@
       "id": 5358227382,
       "node_id": "I_kwDOS3DVns8AAAABP2APtg",
       "url": "https://github.com/Sheshiyer/plexus-ts/issues/150",
-      "project_item_id": "PVTI_lAHOAHQlT84BhJHFzg5kZWE"
+      "project_item_id": "PVTI_lAHOAHQlT84BhJHFzg5kZWE",
+      "execution_status": "In Progress"
     },
     "P9": {
       "title": "Work evidence and reporting",
@@ -68,7 +69,8 @@
       "id": 5358227823,
       "node_id": "I_kwDOS3DVns8AAAABP2ARbw",
       "url": "https://github.com/Sheshiyer/plexus-ts/issues/153",
-      "project_item_id": "PVTI_lAHOAHQlT84BhJHFzg5kZaE"
+      "project_item_id": "PVTI_lAHOAHQlT84BhJHFzg5kZaE",
+      "execution_status": "In Progress"
     },
     "P12": {
       "title": "Installed connected journey",
@@ -96,9 +98,9 @@
       "depends_on": [],
       "readiness": "Operator gate",
       "owner": "Release operations / desktop acceptance",
-      "scope": "Verify protected environment custody by names and approved tooling; keep secret values out of issues. Resolve historical signed-launch and old-upgrade criteria using original receipts or explicit disposition. Do not relaunch old releases to manufacture evidence.",
-      "verification": "Protected workflow preflight; downloaded signed ZIP launch smoke; historical run/commit comparison; retain original failure when supersession is the chosen disposition.",
-      "sources": "docs/OTA_RELEASE.md; .github/workflows/publish-ota.yml; ISA.md",
+      "scope": "Verify local native Keychain signing and protected R2 credential custody (GitHub Actions retired in PR #174; archived workflows in test/fixtures/retired-workflows/). Resolve historical signed-launch and old-upgrade criteria using original receipts or explicit disposition; verify signed v0.7.14 reopen and isolated OTA upgrade.",
+      "verification": "Local release pipeline preflight; downloaded signed ZIP launch smoke; visible installed v0.7.14 reopen and prior-version signed OTA transition; retain original failure when supersession is the chosen disposition.",
+      "sources": "docs/OTA_RELEASE.md; docs/RELEASE_0.7.14.md; test/fixtures/retired-workflows/publish-ota.yml; ISA.md",
       "acceptance": [
         {
           "id": "43.3",
@@ -450,16 +452,21 @@
       "repo": "Sheshiyer/hermes-aws-ts",
       "iscs": [
         "278",
-        "279"
+        "279",
+        "410",
+        "411",
+        "412",
+        "413",
+        "440"
       ],
       "depends_on": [
         "P7-ACTOR"
       ],
-      "readiness": "Blocked dependency",
-      "owner": "Hermes relay / Plexus catalog integration",
-      "scope": "Reconcile the relay hard-pinned issuer with the intended migration. Coordinate source, environment, tests and exact upstream restrictions. Preserve the desktop te-* contract during any noesis-* adapter migration; prove one authenticated installed stream.",
-      "verification": "Issuer/audience and unauthorized-member negatives; contract tests across desktop, relay and upstream; content-bearing stream with request provenance and no fallback to unapproved endpoints.",
-      "sources": "src/clio-omniroute-relay.ts; Plexus src/shared/native-assistant.ts; Plexus src/main/assistant-omniroute.ts",
+      "readiness": "Operator gate",
+      "owner": "Hermes relay / hosted Phloem (OmniRoute on AWS safvr) / Plexus catalog integration",
+      "scope": "Pin hosted Phloem (OmniRoute) on EC2 hermes-runner-01 (AWS CLI profile safvr) via https://clio-relay.thoughtseed.space -> https://omniroute.thoughtseed.space as Clio's sole production inference engine. Re-auth aws login --profile safvr to pin live revisions, land hermes-aws-ts#165 and plexus-ts#175, enforce strict phloem-lanes.v1 compatibility, surface independently supported resolved-provider attribution (X-OmniRoute-Decision), and prove installed ordinary-employee Clio streaming and confirmed org.handoff results.",
+      "verification": "AWS safvr live service readback; issuer/audience and unauthorized-member negatives; strict phloem-lanes.v1 contract tests; resolved-provider attribution check; installed ordinary-employee content-bearing Clio stream and returned growth draft.",
+      "sources": "src/clio-omniroute-relay.ts; Plexus src/shared/native-assistant.ts; Plexus src/main/assistant-omniroute.ts; docs/PLEXUS_PHLOEM_CALLING_REVIEW.md",
       "acceptance": [
         {
           "id": "278",
@@ -477,7 +484,9 @@
       "parent_linked": true,
       "project_item_id": "PVTI_lAHOAHQlT84BhJHFzg5kZWk",
       "owner_project_item_id": "PVTI_lAHOAHQlT84Baoe4zg5kZlc",
-      "owner_project_number": 10
+      "owner_project_number": 10,
+      "execution_status": "In Progress",
+      "source_candidate": "09b3369 / bd713f5"
     },
     {
       "key": "P8-TOOLS",
@@ -491,7 +500,7 @@
       "depends_on": [],
       "readiness": "Ready local",
       "owner": "Native assistant / owning backend APIs",
-      "scope": "Inventory actual read tools and confirmed executors. Align daily.sendEvent availability with registration. Admit broader mapping/parity/admin capabilities individually with actor, workspace, confirmation and audit contracts; keep unavailable tools explicit.",
+      "scope": "Inventory actual read tools and confirmed executors (including org.handoff, context.growth, context.orgWork from PR #175). Reconcile daily.sendEvent declared_only discrepancy in buildAssistantCapabilityCatalog(). Admit broader mapping/parity/admin capabilities individually with actor, workspace, confirmation and audit contracts; keep unavailable tools explicit.",
       "verification": "Catalog-to-executor contract tests; allowed/denied intent tests; no arbitrary URL or shell capability; actor-attributed audit with sensitive payload redaction.",
       "sources": "src/main/assistant-runtime.ts; src/main/assistant-tools.ts; src/main/main.ts",
       "acceptance": [
@@ -509,7 +518,8 @@
       "node_id": "I_kwDOS3DVns8AAAABP2AVBg",
       "url": "https://github.com/Sheshiyer/plexus-ts/issues/164",
       "parent_linked": true,
-      "project_item_id": "PVTI_lAHOAHQlT84BhJHFzg5kZWo"
+      "project_item_id": "PVTI_lAHOAHQlT84BhJHFzg5kZWo",
+      "execution_status": "In Progress"
     },
     {
       "key": "P9-DAILY",
@@ -751,7 +761,9 @@
       "node_id": "I_kwDOS3DVns8AAAABFpushA",
       "url": "https://github.com/Sheshiyer/plexus-ts/issues/26",
       "parent_linked": true,
-      "project_item_id": "PVTI_lAHOAHQlT84BhJHFzg3lWqQ"
+      "project_item_id": "PVTI_lAHOAHQlT84BhJHFzg3lWqQ",
+      "execution_status": "In Progress",
+      "source_candidate": "dd04f3dc / team-forge-ts#104"
     },
     {
       "key": "P11-PRIVACY",

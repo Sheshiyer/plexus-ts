@@ -1,5 +1,5 @@
 import React from 'react';
-import type { AssistantRole, AssistantToolId } from '../../shared/types';
+import type { AssistantModelAttribution, AssistantRole, AssistantToolId } from '../../shared/types';
 import { IconBridge, IconClose, IconSync } from './Icons';
 import { EmptyStatePanel } from './PlexusUI';
 
@@ -12,8 +12,19 @@ export interface AssistantUiMessage {
   createdAt: string;
   provider?: string | null;
   fallbackProvider?: string | null;
+  attribution?: AssistantModelAttribution | null;
   toolId?: AssistantToolId;
   status?: 'streaming' | 'done' | 'failed' | 'pending';
+}
+
+export function formatAssistantAttribution(attribution?: AssistantModelAttribution | null): string | null {
+  if (!attribution) return null;
+  const combo = attribution.lane || attribution.requestedModel;
+  const resolved = [attribution.resolvedProvider, attribution.resolvedModel].filter(Boolean).join(' / ');
+  if (!combo && !resolved) return null;
+  const comboPart = combo ? `Combo: ${combo}` : null;
+  const resolvedPart = resolved ? `Resolved: ${resolved}` : 'Resolved: unverified';
+  return [comboPart, resolvedPart].filter(Boolean).join(' · ');
 }
 
 interface Props {
@@ -47,6 +58,15 @@ export default function AssistantMessageList({ messages, streaming }: Props) {
               <span className="px-clio-msg-time">
                 {new Date(message.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                 {message.status && message.status !== 'done' ? ` · ${message.status}` : ''}
+                {message.role === 'assistant' && formatAssistantAttribution(message.attribution) && (
+                  <span
+                    className="px-clio-msg-attribution"
+                    title={message.attribution?.routingDecision ?? undefined}
+                  >
+                    {' · '}
+                    {formatAssistantAttribution(message.attribution)}
+                  </span>
+                )}
               </span>
             </div>
           </article>

@@ -563,6 +563,15 @@ export interface AssistantCapabilityCatalog {
   capabilities: AssistantCapabilityDescriptor[];
 }
 
+export interface AssistantModelAttribution {
+  requestedModel?: string;
+  lane?: string;
+  finalRoute?: string;
+  resolvedProvider?: string;
+  resolvedModel?: string;
+  routingDecision?: string;
+}
+
 export type AssistantLifecycleEvent =
   | {
       type: 'run_start';
@@ -583,6 +592,7 @@ export type AssistantLifecycleEvent =
       conversationId: string;
       runId: string;
       status: AssistantModelCallStatus;
+      attribution?: AssistantModelAttribution;
     }
   | {
       type: 'approval_required';

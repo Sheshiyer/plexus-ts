@@ -119,11 +119,24 @@ describe('assistant runtime orchestrator', () => {
       },
     });
 
-    await collect(runtime.runTurn({
+    const events = await collect(runtime.runTurn({
       conversationId: 'conversation_omniroute_evidence',
       message: 'record route evidence',
       contextScopes: ['infra'],
     }));
+
+    expect(events.find((event) => event.type === 'model_call_end')).toMatchObject({
+      type: 'model_call_end',
+      status: 'succeeded',
+      attribution: {
+        requestedModel: 'te-build',
+        lane: 'noesis-build',
+        finalRoute: 'moonshotai/Kimi-K3',
+        resolvedProvider: 'kimi',
+        resolvedModel: 'moonshotai/Kimi-K3',
+        routingDecision: 'priority:kimi:120ms',
+      },
+    });
 
     expect(store.modelUsage[0]?.metadata).toEqual({
       omniRoute: {

@@ -11,6 +11,7 @@ import {
   type AssistantCapabilityExecution,
   type AssistantDailyEventStatus,
   type AssistantLifecycleEvent,
+  type AssistantModelAttribution,
   type AssistantConfiguredModelProvider,
   type AssistantStreamEvent,
   type AssistantSuggestion,
@@ -960,6 +961,18 @@ export class AssistantRuntime {
         messages.push({ role: 'assistant', content: roundText, toolCalls: assistantToolCalls }, ...toolFeedback);
       }
 
+      const omniRoute = doneChunk ? omniRouteUsageEvidence(doneChunk.metadata ?? {}) : null;
+      const attribution: AssistantModelAttribution | undefined = doneChunk
+        ? {
+            ...(doneChunk.model ? { requestedModel: doneChunk.model } : {}),
+            ...(omniRoute?.lane ? { lane: omniRoute.lane } : {}),
+            ...(omniRoute?.finalRoute ? { finalRoute: omniRoute.finalRoute } : {}),
+            ...(omniRoute?.resolvedProvider ? { resolvedProvider: omniRoute.resolvedProvider } : {}),
+            ...(omniRoute?.resolvedModel ? { resolvedModel: omniRoute.resolvedModel } : {}),
+            ...(omniRoute?.routingDecision ? { routingDecision: omniRoute.routingDecision } : {}),
+          }
+        : undefined;
+
       if (finalText) {
         const saved = await this.deps.persistence.saveMessage({
           conversationId: request.conversationId,
@@ -971,6 +984,7 @@ export class AssistantRuntime {
             model: doneChunk?.model,
             usage: doneChunk?.usage,
             finishReason: doneChunk?.finishReason,
+            ...(omniRoute ? { omniRoute } : {}),
           },
         });
         yield { type: 'done', conversationId: request.conversationId, messageId: saved.id };
@@ -983,6 +997,7 @@ export class AssistantRuntime {
         conversationId: request.conversationId,
         runId,
         status: 'succeeded',
+        ...(attribution && Object.keys(attribution).length > 0 ? { attribution } : {}),
       } satisfies AssistantLifecycleEvent;
       yield {
         type: 'run_end',

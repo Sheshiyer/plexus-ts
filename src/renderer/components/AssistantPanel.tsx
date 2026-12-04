@@ -121,6 +121,12 @@ export default function AssistantPanel({
       return;
     }
     if (event.type === 'model_call_end') {
+      if (event.attribution) {
+        const streamId = `stream:clio:${streamSeqRef.current}`;
+        setMessages((current) => current.map((message) => (
+          message.id === streamId ? { ...message, attribution: event.attribution } : message
+        )));
+      }
       setRuntimeState({
         label: event.status === 'succeeded' ? 'model complete' : 'model failed',
         tone: event.status === 'succeeded' ? 'mint' : 'warning',

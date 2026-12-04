@@ -8,13 +8,13 @@ The structured [issue map](github-roadmap.json) records stable package keys, own
 
 | Phase | Epic | Status | Plan |
 | --- | --- | --- | --- |
-| P6 | [Labs migration and release continuity](https://github.com/Sheshiyer/plexus-ts/issues/148) | In Progress | [Phase packet](phases/P6-labs-migration-acceptance.md) |
-| P7 | [Identity and project authority](https://github.com/Sheshiyer/plexus-ts/issues/149) | In Progress | [Phase packet](phases/P7-connected-operations.md) |
+| P6 | [Labs migration and release continuity](https://github.com/Sheshiyer/plexus-ts/issues/148) | **Pruned / Closed (Team-of-5)** | [Phase packet](phases/P6-labs-migration-acceptance.md) |
+| P7 | [Identity and project authority](https://github.com/Sheshiyer/plexus-ts/issues/149) | In Progress (Lean) | [Phase packet](phases/P7-connected-operations.md) |
 | P8 | [Governed Clio (Hosted Phloem / OmniRoute on AWS `safvr`)](https://github.com/Sheshiyer/plexus-ts/issues/150) | **Active / In Progress** | [Phase packet](phases/P8-governed-clio.md) |
-| P9 | [Work evidence and reporting](https://github.com/Sheshiyer/plexus-ts/issues/151) | Planned | [Phase packet](phases/P9-reporting-receipts.md) |
-| P10 | [Human operations](https://github.com/Sheshiyer/plexus-ts/issues/152) | Planned | [Phase packet](phases/P10-human-operations.md) |
-| P11 | [Realtime acceptance](https://github.com/Sheshiyer/plexus-ts/issues/153) | In Progress | [Phase packet](phases/P11-realtime-acceptance.md) |
-| P12 | [Installed connected journey](https://github.com/Sheshiyer/plexus-ts/issues/154) | Planned | [Phase packet](phases/P12-installed-acceptance.md) |
+| P9 | [Work evidence and reporting](https://github.com/Sheshiyer/plexus-ts/issues/151) | Next (Daily Telegram Receipts) | [Phase packet](phases/P9-reporting-receipts.md) |
+| P10 | [Human operations](https://github.com/Sheshiyer/plexus-ts/issues/152) | Parked (Milestone 2 Backlog) | [Phase packet](phases/P10-human-operations.md) |
+| P11 | [Realtime acceptance](https://github.com/Sheshiyer/plexus-ts/issues/153) | In Progress (2-Person SFU Check) | [Phase packet](phases/P11-realtime-acceptance.md) |
+| P12 | [Installed connected journey](https://github.com/Sheshiyer/plexus-ts/issues/154) | Active (10-Gate Launch Checklist) | [Phase packet](phases/P12-installed-acceptance.md) |
 
 ## Work packages
 

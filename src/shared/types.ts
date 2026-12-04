@@ -25,6 +25,7 @@ export type {
   AssistantContextScope,
   AssistantIntentStatus,
   AssistantConfiguredModelProvider,
+  AssistantModelAttribution,
   AssistantModelCatalog,
   AssistantModelCatalogEntry,
   AssistantModelCatalogState,

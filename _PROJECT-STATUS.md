@@ -14,6 +14,6 @@ Reviewed: 2026-12-04. This is a documentation orientation, not a generated inven
 | Release operations | [`docs/OTA_RELEASE.md`](docs/OTA_RELEASE.md) and [`docs/RELEASE_0.7.14.md`](docs/RELEASE_0.7.14.md) |
 | Repository and issues | [Plexus on GitHub](https://github.com/Sheshiyer/plexus-ts) · [Project 17](https://github.com/users/Sheshiyer/projects/17) |
 
-The Workspace API and SFU media broker run on Labs, while the public OTA feed pinned by `v0.7.9–v0.7.14` (`pub-a25dc91980924ba09b031c07d6812e53.r2.dev/plexus`, serving `v0.7.13`) remains on the legacy R2 account. GitHub Actions CI/signing/OTA workflows are retired (`test/fixtures/retired-workflows/`); signing and publication use the reviewed local native Keychain procedure.
+The Workspace API and SFU media broker run on Labs. Dual-feed R2 OTA auto-update infrastructure (`P6`, `#148`/`#155`–`#159`) is retired for our 5-person team; Plexus disables in-app OTA polling/prompts and distributes signed, notarized macOS `arm64` DMGs directly via GitHub Releases (`scripts/notarize.cjs`). GitHub Actions CI/signing/OTA workflows remain retired (`test/fixtures/retired-workflows/`).
 
 All Clio inference routes through hosted Phloem (OmniRoute, hosted on EC2 `hermes-runner-01` under AWS CLI profile `safvr`) via the authenticated Clio relay; legacy direct provider keys are never selected in production. Remaining acceptance gates separate source/relay verification from live installed employee, teammate-device, and OTA upgrade receipts.

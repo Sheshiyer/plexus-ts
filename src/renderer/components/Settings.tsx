@@ -1659,29 +1659,31 @@ export default function Settings({
                   </div>
                 )}
                 {updateStatus?.error && <SettingsMessage tone="error">{updateStatus.error}</SettingsMessage>}
-                <div className="px-action-strip">
-                  <Button
-                    variant="ghost"
-                    onClick={() => runUpdateAction('check', window.plexus.updatesCheck)}
-                    disabled={!updateStatus?.canCheck || !!updateBusy}
-                  >
-                    <IconSync s={12} /> {updateBusy === 'check' ? 'Checking' : 'Check'}
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    onClick={() => runUpdateAction('download', window.plexus.updatesDownload)}
-                    disabled={!updateStatus?.canDownload || !!updateBusy}
-                  >
-                    {updateBusy === 'download' ? 'Downloading' : 'Download'}
-                  </Button>
-                  <Button
-                    variant={updateStatus?.canInstall ? 'accent' : 'ghost'}
-                    onClick={() => runUpdateAction('install', window.plexus.updatesInstall)}
-                    disabled={!updateStatus?.canInstall || !!updateBusy}
-                  >
-                    Install + restart
-                  </Button>
-                </div>
+                {updateStatus?.state !== 'disabled' && (
+                  <div className="px-action-strip">
+                    <Button
+                      variant="ghost"
+                      onClick={() => runUpdateAction('check', window.plexus.updatesCheck)}
+                      disabled={!updateStatus?.canCheck || !!updateBusy}
+                    >
+                      <IconSync s={12} /> {updateBusy === 'check' ? 'Checking' : 'Check'}
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      onClick={() => runUpdateAction('download', window.plexus.updatesDownload)}
+                      disabled={!updateStatus?.canDownload || !!updateBusy}
+                    >
+                      {updateBusy === 'download' ? 'Downloading' : 'Download'}
+                    </Button>
+                    <Button
+                      variant={updateStatus?.canInstall ? 'accent' : 'ghost'}
+                      onClick={() => runUpdateAction('install', window.plexus.updatesInstall)}
+                      disabled={!updateStatus?.canInstall || !!updateBusy}
+                    >
+                      Install + restart
+                    </Button>
+                  </div>
+                )}
               </SettingsSection>
             </div>
 

@@ -102,7 +102,9 @@ function hasTrustedDistributionSignature() {
 }
 
 function updatesEnabled() {
+  // Team-of-5 release policy: in-app OTA polling is retired by default in favor of signed GitHub Release DMGs.
   if (process.env.PLEXUS_FORCE_UPDATE_CHECK === '1') return true;
+  if (process.env.PLEXUS_ENABLE_OTA_UPDATES !== '1') return false;
   return app.isPackaged && hasTrustedDistributionSignature();
 }
 
@@ -228,7 +230,7 @@ function configureUpdater() {
 
   if (!updatesEnabled()) {
     publish('disabled', {
-      message: 'Updates are available only in signed packaged builds.',
+      message: 'In-app OTA updates are retired; install signed macOS DMGs from GitHub Releases.',
     });
     return;
   }

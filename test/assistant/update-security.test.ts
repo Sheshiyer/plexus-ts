@@ -335,6 +335,21 @@ describe('automatic OTA discovery', () => {
     expect(mocks.autoUpdater.checkForUpdates).toHaveBeenCalledTimes(2);
   });
 
+  it('disables in-app OTA polling by default on packaged builds in favor of signed GitHub Release DMGs', async () => {
+    mocks.app.isPackaged = true;
+    const updates = await import('../../src/main/updates');
+    const status = updates.initAutoUpdates(mocks.window as unknown as BrowserWindow, {
+      initialCheckDelayMs: 10,
+      checkIntervalMs: 50,
+    });
+
+    await vi.advanceTimersByTimeAsync(200);
+    expect(status.state).toBe('disabled');
+    expect(status.canCheck).toBe(false);
+    expect(status.message).toMatch(/GitHub Releases/i);
+    expect(mocks.autoUpdater.checkForUpdates).not.toHaveBeenCalled();
+  });
+
   it('clears automatic discovery timers during application shutdown', async () => {
     vi.stubEnv('PLEXUS_FORCE_UPDATE_CHECK', '1');
     const updates = await import('../../src/main/updates');

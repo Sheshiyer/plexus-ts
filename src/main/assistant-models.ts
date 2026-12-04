@@ -451,7 +451,7 @@ export interface AiSdkStreamResult {
 }
 
 export interface AiSdkModule {
-  generateText(input: Record<string, unknown>): Promise<{ text?: string; usage?: unknown; finishReason?: string }>;
+  generateText(input: Record<string, unknown>): Promise<{ text?: string; usage?: unknown; finishReason?: string; response?: Record<string, unknown> }>;
   streamText(input: Record<string, unknown>): Promise<AiSdkStreamResult> | AiSdkStreamResult;
   stepCountIs?(count: number): unknown;
 }
@@ -559,6 +559,38 @@ async function* textStreamToChunks(
   }
 }
 
+export function extractOmniRouteResponseEvidence(responseInput: unknown): Record<string, string> | undefined {
+  const response = responseInput && typeof responseInput === 'object'
+    ? responseInput as Record<string, unknown>
+    : {};
+  const headers = response.headers && typeof response.headers === 'object'
+    ? response.headers as Record<string, unknown>
+    : {};
+  const bounded = (value: unknown, maxLength: number): string | undefined => (
+    typeof value === 'string' && value.length > 0 && value.length <= maxLength && !/[\r\n]/.test(value)
+      ? value
+      : undefined
+  );
+  const header = (name: string, maxLength: number) => {
+    const entry = Object.entries(headers).find(([key]) => key.toLowerCase() === name);
+    return bounded(entry?.[1], maxLength);
+  };
+  const candidates: Record<string, string | undefined> = {
+    responseId: bounded(response.id, 128),
+    finalRoute: bounded(response.modelId, 256),
+    requestId: header('x-request-id', 128),
+    cfRay: header('cf-ray', 128),
+    lane: header('x-omniroute-lane', 128),
+    resolvedProvider: header('x-omniroute-provider', 128),
+    resolvedModel: header('x-omniroute-model', 256),
+    routingDecision: header('x-omniroute-decision', 256),
+  };
+  const evidence = Object.fromEntries(
+    Object.entries(candidates).filter((entry): entry is [string, string] => entry[1] !== undefined),
+  );
+  return Object.keys(evidence).length > 0 ? evidence : undefined;
+}
+
 export async function* sdkStreamToChunks(
   result: AiSdkStreamResult,
   provider: AssistantConfiguredModelProvider,
@@ -573,25 +605,8 @@ export async function* sdkStreamToChunks(
   let responseEvidence: Record<string, unknown> | undefined;
   for await (const part of result.fullStream) {
     if (part.type === 'finish-step' && provider === 'omniroute') {
-      const response = part.response && typeof part.response === 'object'
-        ? part.response as Record<string, unknown>
-        : {};
-      const headers = response.headers && typeof response.headers === 'object'
-        ? response.headers as Record<string, unknown>
-        : {};
-      const header = (name: string, maxLength: number) => {
-        const entry = Object.entries(headers).find(([key]) => key.toLowerCase() === name);
-        return typeof entry?.[1] === 'string' && entry[1].length <= maxLength && !/[\r\n]/.test(entry[1])
-          ? entry[1]
-          : undefined;
-      };
-      const evidence = {
-        responseId: typeof response.id === 'string' && response.id.length <= 128 ? response.id : undefined,
-        finalRoute: typeof response.modelId === 'string' && response.modelId.length <= 256 ? response.modelId : undefined,
-        requestId: header('x-request-id', 128),
-        cfRay: header('cf-ray', 128),
-      };
-      if (Object.values(evidence).some((value) => value !== undefined)) {
+      const evidence = extractOmniRouteResponseEvidence(part.response);
+      if (evidence) {
         responseEvidence = { omniRoute: evidence };
       }
       continue;

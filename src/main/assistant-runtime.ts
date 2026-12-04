@@ -176,7 +176,7 @@ export function buildAssistantCapabilityCatalog(now: () => Date = () => new Date
       const execution: AssistantCapabilityExecution = permission.adminOnly
         ? 'admin'
         : permission.requiresConfirmation ? 'intent' : 'read_only';
-      const availability: AssistantCapabilityAvailability = permission.adminOnly || schema.id === 'daily.sendEvent'
+      const availability: AssistantCapabilityAvailability = permission.adminOnly
         ? 'declared_only'
         : 'available';
       return {
@@ -660,6 +660,10 @@ function omniRouteUsageEvidence(metadata: Record<string, unknown>): Record<strin
     finalRoute: 256,
     requestId: 128,
     cfRay: 128,
+    lane: 128,
+    resolvedProvider: 128,
+    resolvedModel: 256,
+    routingDecision: 256,
   } as const;
   const evidence = Object.fromEntries(Object.entries(limits).flatMap(([key, maxLength]) => {
     const candidate = value[key];

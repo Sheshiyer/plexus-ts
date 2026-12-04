@@ -105,6 +105,10 @@ describe('assistant runtime orchestrator', () => {
                   finalRoute: 'moonshotai/Kimi-K3',
                   requestId: 'request_1',
                   cfRay: 'ray_1',
+                  lane: 'noesis-build',
+                  resolvedProvider: 'kimi',
+                  resolvedModel: 'moonshotai/Kimi-K3',
+                  routingDecision: 'priority:kimi:120ms',
                   authorization: 'must-not-persist',
                   oversized: 'x'.repeat(10_000),
                 },
@@ -127,6 +131,10 @@ describe('assistant runtime orchestrator', () => {
         finalRoute: 'moonshotai/Kimi-K3',
         requestId: 'request_1',
         cfRay: 'ray_1',
+        lane: 'noesis-build',
+        resolvedProvider: 'kimi',
+        resolvedModel: 'moonshotai/Kimi-K3',
+        routingDecision: 'priority:kimi:120ms',
       },
     });
     expect(JSON.stringify(store.modelUsage)).not.toContain('must-not-persist');

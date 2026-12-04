@@ -68,7 +68,20 @@ describe('assistant tool schema builder', () => {
       execution: 'admin',
       availability: 'declared_only',
     });
-    expect(catalog.capabilities.find((item) => item.id === 'daily.sendEvent')).toMatchObject({ availability: 'declared_only' });
+    expect(catalog.capabilities.find((item) => item.id === 'admin.modelConfig')).toMatchObject({
+      safety: 'admin_only',
+      requiresConfirmation: false,
+      adminOnly: true,
+      execution: 'admin',
+      availability: 'declared_only',
+    });
+    expect(catalog.capabilities.find((item) => item.id === 'daily.sendEvent')).toMatchObject({
+      safety: 'confirm_required',
+      requiresConfirmation: true,
+      adminOnly: false,
+      execution: 'intent',
+      availability: 'available',
+    });
     expect(JSON.stringify(catalog)).not.toMatch(/token|authorization|cookie|jwt|secret/i);
   });
 

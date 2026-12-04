@@ -100,12 +100,10 @@ the daily event service. The confirmed action enqueues and may attempt delivery;
 its response reports the observed state. A queued event or Worker fallback is
 not proof of Hermes receipt. See the [reporting contract](architecture/HERMES_REPORTING_CONTRACT.md).
 
-There is an unresolved source discrepancy: `assistant-tools.ts` implements
-`daily.sendEvent`, while `buildAssistantCapabilityCatalog()` in
-`assistant-runtime.ts` marks it `declared_only` alongside admin tools. Admin
-`modelConfig` and `diagnostics` throw because they have no executor; daily
-send is different. Keep the catalog's actual status visible until its declaration
-and executor tests are reconciled; do not describe daily send as unimplemented.
+`daily.sendEvent` is implemented in `assistant-tools.ts` and reported as
+`available` with `execution: 'intent'` in `buildAssistantCapabilityCatalog()`
+(`assistant-runtime.ts`). Admin `admin.modelConfig` and `admin.diagnostics`
+remain `declared_only` because they have no registered executor in this slice.
 
 ## Audit Evidence
 

@@ -381,6 +381,91 @@ describe('authenticated Clio OmniRoute client', () => {
     expect(new OmniRouteClientError('fetch failed').message).toMatch(/gateway.*offline|retry/i);
   });
 
+  it('captures bounded resolved-provider attribution headers distinctly from the requested lane without fabricating absent fields', async () => {
+    const provider = createOmniRouteAssistantProvider({
+      laneId: 'te-build',
+      origin: 'https://clio-relay.thoughtseed.space',
+      createModel: () => ({}),
+      loadAiSdk: async () => ({
+        generateText: async () => ({
+          text: 'ok',
+          finishReason: 'stop',
+          response: {
+            id: 'chatcmpl_attr_1',
+            modelId: 'noesis-build',
+            headers: {
+              'x-request-id': 'req_attr_1',
+              'x-omniroute-lane': 'noesis-build',
+              'x-omniroute-provider': 'kimi',
+              'x-omniroute-model': 'moonshotai/Kimi-K3',
+              'x-omniroute-decision': 'priority:kimi:142ms',
+              'authorization': 'Bearer must-never-persist',
+            },
+          },
+        }),
+        streamText: async () => ({
+          fullStream: (async function* () {
+            yield {
+              type: 'finish-step' as const,
+              response: {
+                id: 'chatcmpl_stream_attr_1',
+                modelId: 'noesis-build',
+                headers: {
+                  'x-request-id': 'req_stream_1',
+                  'x-omniroute-lane': 'noesis-build',
+                  'x-omniroute-provider': 'anthropic',
+                  'x-omniroute-model': 'claude-sonnet-4-5',
+                  'x-omniroute-decision': 'fill-first:anthropic:98ms',
+                  'cf-ray': 'ray_attr_1',
+                },
+              },
+            };
+            yield { type: 'text-delta' as const, text: 'hello' };
+            yield { type: 'finish' as const, finishReason: 'stop' };
+          })(),
+        }),
+      }),
+    });
+
+    const generated = await provider.generate({ messages: [{ role: 'user', content: 'hi' }] });
+    expect(generated.model).toBe('te-build');
+    expect(generated.metadata).toEqual({
+      provider: 'omniroute',
+      laneId: 'te-build',
+      omniRoute: {
+        responseId: 'chatcmpl_attr_1',
+        finalRoute: 'noesis-build',
+        requestId: 'req_attr_1',
+        lane: 'noesis-build',
+        resolvedProvider: 'kimi',
+        resolvedModel: 'moonshotai/Kimi-K3',
+        routingDecision: 'priority:kimi:142ms',
+      },
+    });
+    expect(JSON.stringify(generated)).not.toContain('must-never-persist');
+
+    const chunks = [];
+    for await (const chunk of await provider.stream({ messages: [{ role: 'user', content: 'hi' }] })) {
+      chunks.push(chunk);
+    }
+    expect(chunks).toContainEqual(expect.objectContaining({
+      type: 'done',
+      model: 'te-build',
+      metadata: {
+        omniRoute: {
+          responseId: 'chatcmpl_stream_attr_1',
+          finalRoute: 'noesis-build',
+          requestId: 'req_stream_1',
+          cfRay: 'ray_attr_1',
+          lane: 'noesis-build',
+          resolvedProvider: 'anthropic',
+          resolvedModel: 'claude-sonnet-4-5',
+          routingDecision: 'fill-first:anthropic:98ms',
+        },
+      },
+    }));
+  });
+
   it('redacts Access assertions and response secrets from errors', () => {
     const message = redactOmniRouteError(
       'Cf-Access-Token: eyJhbGciOiJSUzI1NiJ9.client.signature Cf-Access-Jwt-Assertion: eyJhbGciOiJSUzI1NiJ9.origin.signature Authorization: Bearer local-secret api_key=relay-secret',

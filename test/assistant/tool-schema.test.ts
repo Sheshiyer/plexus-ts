@@ -45,11 +45,14 @@ describe('assistant tool schema builder', () => {
       'app.startTimer',
       'app.syncProjects',
       'context.entries',
+      'context.growth',
       'context.infra',
+      'context.orgWork',
       'context.projects',
       'context.reports',
       'context.sessions',
       'daily.sendEvent',
+      'org.handoff',
     ]);
     expect(catalog.capabilities.find((item) => item.id === 'app.startTimer')).toMatchObject({
       safety: 'confirm_required',
@@ -65,7 +68,20 @@ describe('assistant tool schema builder', () => {
       execution: 'admin',
       availability: 'declared_only',
     });
-    expect(catalog.capabilities.find((item) => item.id === 'daily.sendEvent')).toMatchObject({ availability: 'declared_only' });
+    expect(catalog.capabilities.find((item) => item.id === 'admin.modelConfig')).toMatchObject({
+      safety: 'admin_only',
+      requiresConfirmation: false,
+      adminOnly: true,
+      execution: 'admin',
+      availability: 'declared_only',
+    });
+    expect(catalog.capabilities.find((item) => item.id === 'daily.sendEvent')).toMatchObject({
+      safety: 'confirm_required',
+      requiresConfirmation: true,
+      adminOnly: false,
+      execution: 'intent',
+      availability: 'available',
+    });
     expect(JSON.stringify(catalog)).not.toMatch(/token|authorization|cookie|jwt|secret/i);
   });
 

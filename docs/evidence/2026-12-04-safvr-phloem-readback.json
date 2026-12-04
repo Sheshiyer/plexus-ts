@@ -1,0 +1,61 @@
+{
+  "schema": "plexus.evidence.safvr-phloem-readback.v1",
+  "observedAt": "2026-12-04T05:56:48Z",
+  "mode": "read-only",
+  "aws": {
+    "profile": "safvr",
+    "accountId": "992382756552",
+    "region": "us-east-1",
+    "instanceId": "i-056c5f1d3a9f74190",
+    "instanceName": "hermes-runner-01",
+    "instanceType": "t3.large",
+    "availabilityZone": "us-east-1a",
+    "state": "running",
+    "ssmPingStatus": "Online"
+  },
+  "services": {
+    "omniroute.service": {
+      "state": "active (running)",
+      "version": "16.3.8",
+      "listener": "127.0.0.1:20128",
+      "healthProbe": "HTTP/1.1 200 OK (x-omniroute-route-class: PUBLIC)"
+    },
+    "clio-omniroute-relay.service": {
+      "state": "active (running)",
+      "releaseSha": "09b3369e3723a90286bcf2f0477c79b98da91a95",
+      "listener": "127.0.0.1:20130",
+      "healthProbe": "HTTP/1.1 200 OK {\"ok\":true}",
+      "forwardedResponseHeaders": [
+        "cache-control",
+        "content-language",
+        "content-type",
+        "x-omniroute-lane",
+        "x-request-id"
+      ]
+    },
+    "cloudflared-omniroute-ec2.service": {
+      "state": "active (running)"
+    },
+    "hermes-gateway.service": {
+      "state": "active (running)"
+    },
+    "hermes-runner.timer": {
+      "state": "active (running)"
+    }
+  },
+  "attributionGap": {
+    "omnirouteEmittedHeaders": [
+      "x-omniroute-decision",
+      "x-omniroute-provider",
+      "x-omniroute-model",
+      "x-omniroute-lane"
+    ],
+    "relayMissingAllowlistHeaders": [
+      "x-omniroute-decision",
+      "x-omniroute-provider",
+      "x-omniroute-model"
+    ],
+    "ownerIssue": "https://github.com/Sheshiyer/hermes-aws-ts/issues/156",
+    "note": "Plexus desktop captures these bounded headers when present; live relay 09b3369 still needs them added to RESPONSE_HEADERS in Sheshiyer/hermes-aws-ts."
+  }
+}

@@ -7,6 +7,7 @@ import {
   AssistantModelError,
   baseGenerateInput,
   classifyAssistantModelError,
+  extractOmniRouteResponseEvidence,
   sdkStreamToChunks,
   type AiSdkModule,
   type AiSdkStreamResult,
@@ -203,13 +204,18 @@ export function createOmniRouteAssistantProvider(
       const sdk = await load();
       try {
         const result = await sdk.generateText(baseGenerateInput(input, await sdkModel(), sdk));
+        const omniRoute = extractOmniRouteResponseEvidence(result.response);
         return {
           provider: 'omniroute',
           model: laneId,
           content: result.text ?? '',
           usage: usageFrom(result.usage),
           finishReason: result.finishReason,
-          metadata: { provider: 'omniroute', laneId },
+          metadata: {
+            provider: 'omniroute',
+            laneId,
+            ...(omniRoute ? { omniRoute } : {}),
+          },
         };
       } catch (error) {
         throw omniRouteError(error);
